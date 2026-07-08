@@ -9,7 +9,7 @@ def fetch_data(query: str):
         result = connection.execute(text(query))
         #return[dict(row) for row in result.mappings().fetchall()]
         return [
-            {"pipeline_id": str(uuid.uuid4()), **dict(row)} # yaha per teen kaam ho rhe h -- Looping, Unique ID generation, aur Dictionaries ko aapas me merge karna.
+            {"pipeline_id": str(uuid.uuid4()), **dict(row)} 
             for row in result.mappings().fetchall()
         ]
 
